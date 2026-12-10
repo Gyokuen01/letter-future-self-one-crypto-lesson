@@ -17,7 +17,7 @@ LETTER = (
     "Dear Future Me,\n"
     "\n"
     "Remember the night you sold at 2 a.m. because a stranger's chart "
-    "screamed crash \u2014 and woke to the price higher than where you "
+    "screamed crash — and woke to the price higher than where you "
     "sold? You paid for panic with real money, then paid again in shame, "
     "checking the chart hourly for a week.\n"
     "\n"
@@ -27,7 +27,7 @@ LETTER = (
     "So before you sell anything again, sleep on it. If the reason is "
     "still true in the morning, it was yours. If not, it never was.\n"
     "\n"
-    "Keep this letter. \u2014 Me"
+    "Keep this letter. — Me"
 )
 
 MAX_CHARS = 500
@@ -50,6 +50,11 @@ def main() -> int:
     out_path = os.path.join(out_dir, "entry.txt")
     with open(out_path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(text)
+    with open(out_path, encoding="utf-8") as handle:
+        written = handle.read()
+    if written != text:
+        print("round-trip check failed: written bytes differ", file=sys.stderr)
+        return 1
     print("wrote %s (%d characters)" % (out_path, len(text)))
     return 0
 
